@@ -1,0 +1,17 @@
+if __name__ == '__main__':
+    from src.columnar_storage import ColumnarStorage
+    from src.dictionary_compression import DictionaryCompression
+    from src.vectorized_scan import VectorizedScan
+    from src.errors import StorageError, CompressionError, ScanError
+    
+    storage = ColumnarStorage()
+    compression = DictionaryCompression()
+    scan = VectorizedScan()
+    
+    try:
+        storage.store("test_data", [1, 2, 3, 4, 5])
+        compressed_data = compression.compress(storage.get_data("test_data"))
+        scan_results = scan.scan(compressed_data)
+        print(scan_results)
+    except (StorageError, CompressionError, ScanError) as e:
+        print(e)

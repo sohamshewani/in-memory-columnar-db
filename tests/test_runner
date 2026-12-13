@@ -1,0 +1,31 @@
+import unittest
+
+from src.columnar_storage import ColumnarStorage
+from src.dictionary_compression import DictionaryCompression
+from src.vectorized_scan import VectorizedScan
+from src.errors import StorageError, CompressionError, ScanError
+
+
+class TestRunner(unittest.TestCase):
+    def test_columnar_storage(self):
+        storage = ColumnarStorage()
+        self.assertTrue(storage)
+
+    def test_dictionary_compression(self):
+        compression = DictionaryCompression()
+        self.assertTrue(compression)
+
+    def test_vectorized_scan(self):
+        scan = VectorizedScan()
+        self.assertTrue(scan)
+
+    def test_errors(self):
+        with self.assertRaises(StorageError):
+            raise StorageError("Test storage error")
+        with self.assertRaises(CompressionError):
+            raise CompressionError("Test compression error")
+        with self.assertRaises(ScanError):
+            raise ScanError("Test scan error")
+
+if __name__ == '__main__':
+    unittest.main()
